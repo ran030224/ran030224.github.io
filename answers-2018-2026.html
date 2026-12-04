@@ -2628,13 +2628,17 @@ function switchTab(slug) {
   window.scrollTo({top: 0, behavior: 'instant'});
 }
 
-if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
-  window.MathJax.startup.promise.then(function(){
+(function waitForMathJax(attempts){
+  if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+    window.MathJax.startup.promise.then(function(){
+      renderPanel('y20182019');
+    });
+  } else if (window.MathJax && window.MathJax.typesetPromise) {
     renderPanel('y20182019');
-  });
-} else {
-  renderPanel('y20182019');
-}
+  } else if (attempts > 0) {
+    setTimeout(function(){ waitForMathJax(attempts - 1); }, 100);
+  }
+})(100);
 
 </script>
 
