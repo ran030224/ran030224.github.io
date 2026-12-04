@@ -478,8 +478,7 @@
 window.MathJax = {
   tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
   svg: { fontCache: 'local' },
-  options: { enableMenu: false },
-  startup: { typeset: false }
+  options: { enableMenu: false }
 };
 </script>
 <script src="mathjax/es5/tex-mml-svg.js" id="MathJax-script" async=""></script>
@@ -624,7 +623,7 @@ table.ans-table td{padding:7px 12px;border:1px solid var(--page-rule);text-align
 <header class="hero">
   <h1>东北大学《数值分析》期末试卷参考答案汇编（2018—2026，共8年）</h1>
   <p>覆盖 2018-2019、2019-2020（含原手写答案核验）与 2020-2021 至 2025-2026（按笔记知识点逐题推导、程序验证）共八份试卷。</p>
-  <p class="src">点击上方年份标签切换查看；公式按需渐进渲染，首次切到某年份会短暂加载，之后秒开。</p>
+  <p class="src">点击上方年份标签切换查看；公式打开后自动渲染，稍等片刻即可。</p>
 </header>
 
 <div class="tabbar-wrap"><div class="tabbar"><button class="tab-btn active" data-target="y20182019" onclick="switchTab('y20182019')"><span class="dot"></span>2018—2019学年</button><button class="tab-btn" data-target="y20192020" onclick="switchTab('y20192020')"><span class="dot"></span>2019—2020学年</button><button class="tab-btn" data-target="y20202021" onclick="switchTab('y20202021')">2020—2021学年</button><button class="tab-btn" data-target="y20212022" onclick="switchTab('y20212022')">2021—2022学年</button><button class="tab-btn" data-target="y20222023" onclick="switchTab('y20222023')">2022—2023学年</button><button class="tab-btn" data-target="y20232024" onclick="switchTab('y20232024')">2023—2024学年</button><button class="tab-btn" data-target="y20242025" onclick="switchTab('y20242025')">2024—2025学年</button><button class="tab-btn" data-target="y20252026" onclick="switchTab('y20252026')">2025—2026学年</button></div></div>
@@ -2628,17 +2627,7 @@ function switchTab(slug) {
   window.scrollTo({top: 0, behavior: 'instant'});
 }
 
-(function waitForMathJax(attempts){
-  if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
-    window.MathJax.startup.promise.then(function(){
-      renderPanel('y20182019');
-    });
-  } else if (window.MathJax && window.MathJax.typesetPromise) {
-    renderPanel('y20182019');
-  } else if (attempts > 0) {
-    setTimeout(function(){ waitForMathJax(attempts - 1); }, 100);
-  }
-})(100);
+// 公式由 MathJax 在加载完成后自动排版，无需手动触发首屏渲染。
 
 </script>
 
