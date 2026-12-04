@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #121218 !important;
+  --color-text: #e4e4ed !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #1a1a24 !important;
+  --color-navbar-fg: #e4e4ed !important;
+  --color-navbar-divider: #ffffff1f !important;
+  --color-leftnav-bg: #1a1a24 !important;
+  --color-bg-chat-view: #121218 !important;
+  --color-bg-secondary: #1a1a24 !important;
+  --color-bg-tertiary: #1e1e2a !important;
+  --color-bg-hover: #2a2a38 !important;
+  --color-surface: #1e1e2a !important;
+  --color-surface-hover: #2a2a38 !important;
+  --color-surface-active: #353546 !important;
+  --color-border: #ffffff1f !important;
+  --color-border-light: #ffffff0f !important;
+  --color-border-strong: #3a3a4e !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #8575ff !important;
+  --color-primary-dark: #4200db !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-hover-border: #4200db !important;
+  --color-nav-icon-active: #8575ff !important;
+  --color-nav-hover-border: #8575ff !important;
+  --color-primary-alpha-3: color-mix(in srgb, #8575ff 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #8575ff 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #8575ff 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #8575ff 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #8575ff 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #8575ff 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #8575ff 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-focus-ring: #8575ff !important;
+  --color-sidebar-hover: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #8575ff 12%, #121218) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #8575ff !important;
+  --color-accent-foreground: #8575ff !important;
+  --color-accent-dark: #4200db !important;
+  --color-accent-light: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #8575ff !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #8575ff 35%, transparent) !important;
+  --color-primary-bg-solid: #1a1530 !important;
+  --color-user-bubble: #333843 !important;
+  --color-user-bubble-text: #e4e4ed !important;
+  --color-text-secondary: #a0a0b4 !important;
+  --color-text-tertiary: #8a8a9a !important;
+  --color-text-muted: #8a8a9a !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #4ade80 !important;
+  --color-success-dark: #00802f !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #1c2c22 !important;
+  --color-success-border: #0e3d1c !important;
+  --color-success-foreground: #4ade80 !important;
+  --color-success-dark-foreground: #00802f !important;
+  --color-success-text: #4ade80 !important;
+  --color-error: #ff6b6b !important;
+  --color-error-dark: #db0000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #3b1a24 !important;
+  --color-error-bg: #3b1a24 !important;
+  --color-error-border: #5e1a24 !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #ff6b6b !important;
+  --color-error-dark-foreground: #db0000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #ff6b6b !important;
+  --color-warning: #fbbf24 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #3d3520 !important;
+  --color-warning-border: #5e4a1a !important;
+  --color-warning-foreground: #fbbf24 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #60a5fa !important;
+  --color-info-dark: #006ce0 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #1a2a42 !important;
+  --color-info-border: #0f3d6e !important;
+  --color-info-foreground: #60a5fa !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #000000b3 !important;
+  --color-shadow: #0000004d !important;
+  --color-hover: #ffffff0d !important;
+  --color-tooltip-bg: #1e1e2af2 !important;
+  --color-tooltip-text: #e4e4ed !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #ff6b6b !important;
+  --color-voice-red-dark: #db0000 !important;
+  --color-voice-amber: #fbbf24 !important;
+  --color-voice-purple-glow: #8575ff66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0003 !important;
+  --shadow-md: 0 4px 12px #0000004d !important;
+  --shadow-lg: 0 4px 16px 4px #0006, 0 2px 6px 1px #0006 !important;
+  --color-success-bg-solid: #1a3d28 !important;
+  --color-error-bg-solid: #4a2028 !important;
+  --color-error-border-solid: #5e1a24 !important;
+  --color-warning-bg-solid: #4a3a1e !important;
+  --color-warning-text: #fbbf24 !important;
+  --color-info-bg-solid: #1a3050 !important;
+  --color-info-bg-solid-alt: #222240 !important;
+  --color-info-text: #60a5fa !important;
+  --color-info-text-alt: #818cf8 !important;
+  --color-emerald: #34d399 !important;
+  --color-teal: #5eead4 !important;
+  --color-code-bg: #1e1e2a !important;
+  --color-code-header-bg: #252535 !important;
+  --color-code-text: #e4e4ed !important;
+  --color-code-border: #2e2e3e !important;
+  --color-code-muted: #6e6e82 !important;
+  --color-inline-code-bg: #1e1e2a !important;
+  --color-inline-code-text: #e4e4ed !important;
+  --color-inline-code-border: #2e2e3e !important;
+  --color-scrollbar-thumb: #3a3a4e !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #6366f1 !important;
+  --qs-data-cat-02: #f59e0b !important;
+  --qs-data-cat-03: #06b6d4 !important;
+  --qs-data-cat-04: #a78bfa !important;
+  --qs-data-cat-05: #22c55e !important;
+  --qs-data-cat-06: #0284c7 !important;
+  --qs-data-cat-07: #e879f9 !important;
+  --qs-data-cat-08: #a3e635 !important;
+  --qs-data-cat-09: #60a5fa !important;
+  --qs-data-cat-10: #f9a8d4 !important;
+  --qs-data-cat-11: #f97316 !important;
+  --qs-data-cat-12: #5eead4 !important;
+  --qs-data-cat-other: #a3a3a3 !important;
+  --qs-content: #06080b !important;
+  --qs-main: #131920 !important;
+  --qs-primary-foreground: #f9f9fb !important;
+  --qs-secondary-foreground: #b4b4bb !important;
+  --qs-tertiary-foreground: #8a8a9a !important;
+  --qs-placeholder-foreground: #b4b4bb !important;
+  --qs-divider: #333843 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #656871 !important;
+  --qs-neutral-gray-50: #1e1e2a !important;
+  --qs-tertiary-background: #1e1e2a !important;
+  --qs-action-hover: #1b232d !important;
+  --qs-primary-default: #8575ff !important;
+  --qs-primary-dark: #d2ccff !important;
+  --qs-primary-medium: #b2a8ff !important;
+  --qs-primary-light: #1b0051 !important;
+  --qs-primary-inverse: #06080b !important;
+  --qs-success-default: #2bb534 !important;
+  --qs-success-dark: #aeffa8 !important;
+  --qs-success-light: #001708 !important;
+  --qs-error-default: #ff7a7a !important;
+  --qs-error-dark: #ffe0e0 !important;
+  --qs-warning-default: #ffe347 !important;
+  --qs-warning-dark: #fffbbd !important;
+  --qs-warning-light: #271a00 !important;
+  --qs-info-default: #42b4ff !important;
+  --qs-info-dark: #b8e7ff !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #1b0051 !important;
+  --qs-action-active-hover: #35009e !important;
+  --qs-action-disabled: #1b232d !important;
+  --qs-active-border: #8575ff !important;
+  --qs-application-navbar: #8575ff !important;
+  --qs-application-navbar-dark: #d2ccff !important;
+  --qs-application-navbar-foreground: #06080b !important;
+  --qs-application-navbar-light: #1b0051 !important;
+  --qs-automation-dark: #ffccf8 !important;
+  --qs-automation-default: #ff57e9 !important;
+  --qs-automation-light: #1a0015 !important;
+  --qs-automation-medium: #d600ba !important;
+  --qs-automation-soft: #660052 !important;
+  --qs-avatar-blue-bg: #000e23 !important;
+  --qs-avatar-blue-fg: #b8e7ff !important;
+  --qs-avatar-fuchsia-bg: #19001d !important;
+  --qs-avatar-fuchsia-fg: #f8c7ff !important;
+  --qs-avatar-green-bg: #001708 !important;
+  --qs-avatar-green-fg: #aeffa8 !important;
+  --qs-avatar-neutral-bg: #333843 !important;
+  --qs-avatar-neutral-fg: #f9f9fb !important;
+  --qs-avatar-orange-bg: #2b0a00 !important;
+  --qs-avatar-orange-fg: #ffc0ad !important;
+  --qs-avatar-pink-bg: #1a0015 !important;
+  --qs-avatar-pink-fg: #ffccf8 !important;
+  --qs-avatar-primary-bg: #1b0051 !important;
+  --qs-avatar-primary-fg: #d2ccff !important;
+  --qs-avatar-red-bg: #370000 !important;
+  --qs-avatar-red-fg: #ffe0e0 !important;
+  --qs-avatar-violet-bg: #180030 !important;
+  --qs-avatar-violet-fg: #e8d1ff !important;
+  --qs-avatar-yellow-bg: #271a00 !important;
+  --qs-avatar-yellow-fg: #fffbbd !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #06080b !important;
+  --qs-brand-foreground: #f9f9fb !important;
+  --qs-brand-navbar: #f9f9fb !important;
+  --qs-brand-navbar-dark: #fff !important;
+  --qs-brand-navbar-foreground: #06080b !important;
+  --qs-brand-navbar-light: #333843 !important;
+  --qs-coachmark: #42b4ff !important;
+  --qs-connection-dark: #ffc0ad !important;
+  --qs-connection-default: #ff6a3d !important;
+  --qs-connection-light: #2b0a00 !important;
+  --qs-connection-soft: #661800 !important;
+  --qs-content-inverse: #dedee3 !important;
+  --qs-content-inverse-active: #f9f9fb !important;
+  --qs-contrast-foreground: #f9f9fb !important;
+  --qs-control-selected-bg: #8575ff !important;
+  --qs-control-selected-hover-bg: #d2ccff !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #6366f1 !important;
+  --qs-data-categorical-02: #f59e0b !important;
+  --qs-data-categorical-03: #06b6d4 !important;
+  --qs-data-categorical-04: #a78bfa !important;
+  --qs-data-categorical-05: #22c55e !important;
+  --qs-data-categorical-06: #0284c7 !important;
+  --qs-data-categorical-07: #e879f9 !important;
+  --qs-data-categorical-08: #a3e635 !important;
+  --qs-data-categorical-09: #60a5fa !important;
+  --qs-data-categorical-10: #f9a8d4 !important;
+  --qs-data-categorical-11: #f97316 !important;
+  --qs-data-categorical-12: #5eead4 !important;
+  --qs-data-categorical-other: #a3a3a3 !important;
+  --qs-data-divergent-negative: #fb923c !important;
+  --qs-data-divergent-positive: #818cf8 !important;
+  --qs-data-divergent-red-green-negative: #f87171 !important;
+  --qs-data-divergent-red-green-positive: #4ade80 !important;
+  --qs-data-missing: #404040 !important;
+  --qs-data-sentiment-neutral: #a3a3a3 !important;
+  --qs-data-sentiment-warning: #ffe347 !important;
+  --qs-data-sequential-duochromatic-high: #6366f1 !important;
+  --qs-data-sequential-duochromatic-low: #ddd6fe !important;
+  --qs-data-sequential-monochromatic-high: #818cf8 !important;
+  --qs-default-badge: #656871 !important;
+  --qs-default-badge-dot: #b4b4bb !important;
+  --qs-dimension: #8575ff !important;
+  --qs-dimension-experimental: #8575ff !important;
+  --qs-dimension-experimental-foreground: #8575ff !important;
+  --qs-dimension-foreground: #06080b !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #333843 !important;
+  --qs-disabled-foreground: #656871 !important;
+  --qs-divider-light: #1b232d !important;
+  --qs-error-active-border: #ff7a7a !important;
+  --qs-error-border: #370000 !important;
+  --qs-error-foreground: #ff7a7a !important;
+  --qs-error-inverse: #06080b !important;
+  --qs-error-light: #370000 !important;
+  --qs-error-medium: #ff9e9e !important;
+  --qs-error-soft: #700000 !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #1a0015 !important;
+  --qs-gradient-automation-medium-stop: #d600ba !important;
+  --qs-gradient-automation-stop: #ff57e9 !important;
+  --qs-gradient-connection-light-stop: #2b0a00 !important;
+  --qs-gradient-connection-stop: #ff6a3d !important;
+  --qs-gradient-insight-light-stop: #19001d !important;
+  --qs-gradient-insight-stop: #ec70ff !important;
+  --qs-gradient-visualization-light-stop: #180030 !important;
+  --qs-gradient-visualization-stop: #bf80ff !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #06080b, transparent 60%) !important;
+  --qs-hover-border: #dedee3 !important;
+  --qs-info-inverse: #06080b !important;
+  --qs-info-light: #000e23 !important;
+  --qs-info-medium: #75cfff !important;
+  --qs-info-soft: #002a66 !important;
+  --qs-insight-dark: #f8c7ff !important;
+  --qs-insight-default: #ec70ff !important;
+  --qs-insight-light: #19001d !important;
+  --qs-insight-soft: #590066 !important;
+  --qs-main-foreground: #f9f9fb !important;
+  --qs-main-secondary-foreground: #b4b4bb !important;
+  --qs-measure: #2bb534 !important;
+  --qs-measure-experimental: #ffe347 !important;
+  --qs-measure-experimental-foreground: #ffe347 !important;
+  --qs-measure-foreground: #06080b !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #fff !important;
+  --qs-neutral-dark: #dedee3 !important;
+  --qs-neutral-deep: #b4b4bb !important;
+  --qs-neutral-default: #333843 !important;
+  --qs-neutral-light: #1b232d !important;
+  --qs-neutral-lightest: #131920 !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #f9f9fb !important;
+  --qs-neutral-white: #06080b !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: #1b232d !important;
+  --qs-primary-inverse-foreground: #06080b !important;
+  --qs-primary-soft: #35009e !important;
+  --qs-progress-active: #8575ff !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #333843 !important;
+  --qs-secondary-dark: #656871 !important;
+  --qs-secondary-light: #1b232d !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #06080b !important;
+  --qs-success-medium: #62ff57 !important;
+  --qs-success-soft: #00471e !important;
+  --qs-tag-default: #333843 !important;
+  --qs-tag-soft-border: #656871 !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #e8d1ff !important;
+  --qs-visualization-default: #bf80ff !important;
+  --qs-visualization-light: #180030 !important;
+  --qs-visualization-soft: #45008a !important;
+  --qs-warning-experimental: #ffe347 !important;
+  --qs-warning-experimental-light: #271a00 !important;
+  --qs-warning-experimental-light-foreground: #271a00 !important;
+  --qs-warning-inverse: #fffbbd !important;
+  --qs-warning-medium: #fef571 !important;
+  --qs-warning-soft: #855900 !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --flow-size-overview-canvas-min-height: 480px !important;
+}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数值分析 · 题型与解题套路总结</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'local' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async=""></script>
+<style>
+
+:root{
+  --page-ink:#1f2a33;
+  --page-muted:#5b6b73;
+  --page-accent:#0f6e5c;
+  --page-accent2:#8a4b08;
+  --page-bg:#f3f1ea;
+  --page-paper:#ffffff;
+  --page-rule:#dbe0da;
+  --page-card:#f8f7f2;
+  --page-chip:#e7f1ee;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--page-bg);
+  color:var(--page-ink);
+  font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei","PingFang SC",serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+header.hero{
+  padding:38px 40px 30px;
+  background:linear-gradient(180deg,#123c35 0%,#0f6e5c 100%);
+  color:#f6fbf9;
+  border-radius:16px;
+  margin-bottom:28px;
+}
+header.hero h1{
+  font-size:clamp(26px,4vw,34px);
+  margin:0 0 10px;
+  letter-spacing:.02em;
+}
+header.hero p{margin:4px 0;color:#d9ece6;font-size:14.5px}
+header.hero .src{margin-top:14px;font-size:13px;color:#bcd9d0}
+nav.toc{
+  background:var(--page-paper);
+  border:1px solid var(--page-rule);
+  border-radius:14px;
+  padding:20px 26px;
+  margin-bottom:30px;
+}
+nav.toc h2{margin:0 0 12px;font-size:17px;color:var(--page-accent)}
+nav.toc ol{columns:2;column-gap:40px;margin:0;padding-left:22px;font-size:14.5px}
+nav.toc li{padding:3px 0;break-inside:avoid}
+nav.toc a{color:var(--page-ink);text-decoration:none;border-bottom:1px dotted var(--page-rule)}
+nav.toc a:hover{color:var(--page-accent)}
+
+section.chapter{
+  background:var(--page-paper);
+  border:1px solid var(--page-rule);
+  border-radius:16px;
+  padding:30px 36px 18px;
+  margin-bottom:34px;
+  scroll-margin-top:20px;
+}
+.chapter-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--page-accent);padding-bottom:14px;margin-bottom:18px}
+.chapter-head .no{font-size:14px;color:var(--page-accent2);font-weight:700;letter-spacing:.08em}
+.chapter-head h2{margin:0;font-size:23px;color:var(--page-ink);flex:1}
+.chapter-head .tag{font-size:12.5px;color:var(--page-accent);background:var(--page-chip);padding:4px 11px;border-radius:999px;white-space:nowrap}
+
+.points-box{
+  background:var(--page-card);
+  border-left:4px solid var(--page-accent);
+  border-radius:8px;
+  padding:14px 20px;
+  margin-bottom:22px;
+  font-size:14.8px;
+  color:var(--page-muted);
+}
+.points-box .ptitle{color:var(--page-accent2);font-weight:700;font-size:13.5px;margin-bottom:8px;letter-spacing:.04em}
+.points-box ul{margin:0;padding-left:20px}
+.points-box li{margin:5px 0}
+
+.qtype{
+  border:1px solid var(--page-rule);
+  border-radius:12px;
+  margin:18px 0;
+  overflow:hidden;
+}
+.qtype .qhead{
+  background:#eef2ee;
+  padding:12px 20px;
+  font-size:16px;
+  font-weight:700;
+  color:var(--page-ink);
+  border-bottom:1px solid var(--page-rule);
+}
+.qbody{padding:16px 22px 18px}
+.routine{margin:0 0 14px;padding-left:0;list-style:none;counter-reset:step}
+.routine li{
+  counter-increment:step;
+  position:relative;
+  padding:4px 0 4px 32px;
+  font-size:14.8px;
+  color:var(--page-ink);
+}
+.routine li::before{
+  content:counter(step);
+  position:absolute;left:0;top:3px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--page-accent);color:#fff;
+  font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.examples{margin-top:10px}
+.ex-label{font-size:12.5px;color:#fff;background:var(--page-accent2);display:inline-block;padding:2px 9px;border-radius:5px;margin-bottom:6px;font-weight:600}
+.ex-item{
+  background:#fbf8ef;
+  border:1px solid #ecdfc3;
+  border-left:3px solid var(--page-accent2);
+  border-radius:6px;
+  padding:10px 16px;
+  margin:8px 0;
+  font-size:14.3px;
+  color:#44392a;
+}
+.ex-item b{color:var(--page-accent2)}
+
+footer.pagefoot{
+  text-align:center;color:var(--page-muted);font-size:13px;
+  margin-top:10px;padding:18px 0 40px;
+}
+.back-top{display:inline-block;margin-top:14px;font-size:13px;color:var(--page-accent);text-decoration:none}
+.formula{overflow-x:auto}
+@media(max-width:680px){
+  section.chapter{padding:20px 16px}
+  nav.toc ol{columns:1}
+  header.hero{padding:26px 20px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<p style="margin:0 0 16px;font-size:14px;"><a href="/" style="color:#0f6e5c;text-decoration:none;">← 返回首页</a></p>
+<header class="hero">
+  <h1>数值分析 · 期末题型与固定解题套路总结</h1>
+  <p>整理依据：《数值分析手写笔记·逐页转录》（16页，涵盖第一、二、三、四、六、七、八章）</p>
+  <p>交叉比对：东北大学《数值分析》2022–2023 / 2023–2024 / 2024–2025 / 2025–2026 四份期末试卷</p>
+  <p class="src">按章节 → 题型 → 固定解题步骤（套路） → 真题出处 组织，便于考前按章过一遍"见到这种题该怎么下手"。</p>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#ch1">第一章 · 误差与有效数字</a></li><li><a href="#ch2">第二章 · 解线性方程组的直接法（三角分解 · 范数与条件数）</a></li><li><a href="#ch3">第三章 · 解线性方程组的迭代法（Jacobi · Gauss–Seidel · SOR）</a></li><li><a href="#ch4">第四章 · 非线性方程求根（不动点迭代 · Newton法 · 收敛阶）</a></li><li><a href="#ch5">第六章 · 函数插值与逼近（Lagrange · 差商 · Hermite · 最小二乘 · 正交多项式）</a></li><li><a href="#ch6">第七章 · 数值积分与数值微分（代数精度 · 复化求积 · Gauss型求积）</a></li><li><a href="#ch7">第八章 · 常微分方程初值问题的数值解法</a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="ch1">
+<div class="chapter-head">
+<span class="no">第一章</span>
+<h2>误差与有效数字</h2>
+<span class="tag">基础 · 每年必考1道简答</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>绝对误差 \(e=x^*-x\)；相对误差 \(e_r=\dfrac{e}{x^*}=\dfrac{x^*-x}{x^*}\)。</li>
+<li>绝对误差限：\(|e|\le\varepsilon\)。</li>
+<li>有效数字：\(x=\pm0.a_1a_2\cdots a_k\times10^m\)，若 \(|x^*-x|\le\tfrac12\times10^{m-n}\)，称 \(x\) 有 \(n\) 位有效数字。</li>
+<li>误差传递（导数公式）：\(|f(x^*)-f(x)|\approx|f'(\xi)|\,|x^*-x|\le|f'(\xi)|\times\tfrac12\times10^{m-n}\)。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 1.1　求绝对误差限 / 判断有效数字位数</div><div class="qbody">
+<ol class="routine">
+<li>把近似数写成标准形式 \(x=\pm0.a_1a_2\cdots a_k\times10^m\)。</li>
+<li>误差限 \(\varepsilon=|x^*-x|\)（题目直接给出或由测量精度给出）。</li>
+<li>比较 \(\varepsilon\) 与 \(\tfrac12\times10^{m-n}\)，解出最大的 \(n\) 即为有效数字位数。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答1</span><div>\(x=3.1415\) 近似 \(\pi\)，求 \(x\) 的绝对误差限并确定有效数字位数。直接代入标准形式比较即可。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 1.2　误差传播 / 避免有效数字损失（相近数相减）</div><div class="qbody">
+<ol class="routine">
+<li>识别"两个相近的数相减"这一高危操作——直接相减会抵消前面的有效数字，放大相对误差。</li>
+<li>用恒等变形（如有理化）把减法转成除法：\(\sqrt{A}-\sqrt{B}=\dfrac{A-B}{\sqrt{A}+\sqrt{B}}\)，避免直接相减。</li>
+<li>再代入已知的近似值（带有限有效数字）计算，并结合题型1.1检验结果的有效数字位数是否达到要求。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·简答1</span><div>已知 \(\sqrt{2001}\approx44.733\)，\(\sqrt{1999}\approx44.710\) 各有5位有效数字，求 \(\sqrt{2001}-\sqrt{1999}\) 的近似值，要求结果至少有5位有效数字——必须先用有理化 \(\sqrt{2001}-\sqrt{1999}=\dfrac{2}{\sqrt{2001}+\sqrt{1999}}\) 再代入计算，不能直接相减。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section><section class="chapter" id="ch2">
+<div class="chapter-head">
+<span class="no">第二章</span>
+<h2>解线性方程组的直接法（三角分解 · 范数与条件数）</h2>
+<span class="tag">简答 + 计算题常客</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>Doolittle分解：\(A=LU\)（\(L\) 单位下三角，\(U\) 上三角）。</li>
+<li>Crout / 追赶法：\(A=TM=LDM\)，其中 \(T=LD\)。</li>
+<li>Cholesky平方根法：\(A=GG^T\)（\(G\) 下三角），仅适用于对称正定矩阵。</li>
+<li>向量范数：\(\|x\|_1=\sum|x_i|\)，\(\|x\|_2=(\sum x_i^2)^{1/2}\)，\(\|x\|_\infty=\max|x_i|\)。</li>
+<li>矩阵范数：\(\|A\|_1=\)列范数（列和最大），\(\|A\|_\infty=\)行范数（行和最大），\(\|A\|_2=\sqrt{\lambda_{\max}(A^TA)}\)。</li>
+<li>条件数：\(\mathrm{Cond}_p(A)=\|A\|_p\|A^{-1}\|_p\)，\(p=1,2,\infty\)。对称矩阵有 \(\mathrm{Cond}_2(A)=\lambda_{\max}/\lambda_{\min}\)（取绝对值），\(\rho(A)=\max|\lambda_i|\)。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 2.1　矩阵三角分解（Doolittle / Crout / Cholesky）</div><div class="qbody">
+<ol class="routine">
+<li>看矩阵是否对称正定：是 → 优先用平方根法 \(A=GG^T\)（Cholesky）；否则用 \(A=LU\)（Doolittle）或 \(A=TM\)（Crout/追赶法）。</li>
+<li>按行/列消元公式逐个计算 \(l_{ij}, u_{ij}\)（或 \(G_{ij}\)），注意下标顺序：先求第1行 \(U\)，再求第1列 \(L\)，交替进行。</li>
+<li>若要判断"是否存在LU分解"：检查各阶顺序主子式是否为0——若某阶顺序主子式为0（如矩阵左上角元素为0导致消元时除0），则LU分解不存在。</li>
+<li>分解完成后代入 \(Ly=b,\ Ux=y\)（或 \(Gy=b,\ G^Tx=y\)）两步回代求解方程组。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·简答2</span><div>用平方根法求 \(\begin{bmatrix}4&amp;2&amp;-2\\2&amp;2&amp;-3\\-2&amp;-3&amp;14\end{bmatrix}x=\begin{bmatrix}10\\5\\4\end{bmatrix}\) 的解——先验证对称正定，再做 \(A=GG^T\) 分解两步回代。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·简答2</span><div>证明 \(A=\begin{pmatrix}0&amp;1\\1&amp;-1\end{pmatrix}\) 不存在LU分解——因为 \(a_{11}=0\)，第一步消元就需要除以0，顺序主子式判据失效。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·简答3</span><div>写出给定3阶矩阵的LU分解式——直接套用Doolittle消元公式。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 2.2　向量/矩阵范数、条件数、谱半径计算</div><div class="qbody">
+<ol class="routine">
+<li>向量范数直接代公式；矩阵范数先判断要求哪一种（1-范数看列、∞-范数看行、2-范数需要特征值）。</li>
+<li>条件数：先求 \(A^{-1}\)（或用对称矩阵的特征值关系 \(\mathrm{Cond}_2=\lambda_{\max}/\lambda_{\min}\) 走捷径），再用 \(\mathrm{Cond}_p(A)=\|A\|_p\|A^{-1}\|_p\)。</li>
+<li>估计 \(\|Ax\|\)：利用 \(\|Ax\|\le\|A\|\,\|x\|\) 给出上界，不需要显式算出 \(Ax\)。</li>
+<li>若题目给的是对称矩阵，优先走"特征值→谱半径/条件数"捷径，比求逆矩阵更快。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·简答5</span><div>已知 \(A=\begin{pmatrix}4&amp;6\\8&amp;9\end{pmatrix}\)，\(x=\binom{1}{2}\)，求 \(\mathrm{Cond}_2(A)\) 并估计 \(\|Ax\|\)。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答3</span><div>已知 \(A\)、\(x\)，求 \(\|x\|_1,\|A\|\) 并估计 \(\|Ax\|\)。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·简答2</span><div>矩阵 \(A=\begin{pmatrix}2022&amp;1\\1&amp;2022\end{pmatrix}\)，求 \(\rho(A)\) 和 \(\mathrm{Cond}_2(A)\)——对称矩阵，直接用特征值。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 2.3　验证向量范数定义（范数公理）</div><div class="qbody">
+<ol class="routine">
+<li>逐条验证三条范数公理：① 正定性（非负，且=0仅当向量为0）；② 齐次性 \(\|\alpha x\|=|\alpha|\|x\|\)；③ 三角不等式 \(\|x+y\|\le\|x\|+\|y\|\)。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·简答4</span><div>证明 \(\|x\|=\sqrt{x_1^2+(x_2+x_3)^2}\) 是否为 \(\mathbb{R}^3\) 上的向量范数，并说明理由（重点检查正定性是否成立）。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section><section class="chapter" id="ch3">
+<div class="chapter-head">
+<span class="no">第三章</span>
+<h2>解线性方程组的迭代法（Jacobi · Gauss–Seidel · SOR）</h2>
+<span class="tag">每年至少1道大题，收敛性是考察核心</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>矩阵分解：\(A=D-L-U\)。</li>
+<li>Jacobi：\(x^{(k+1)}=D^{-1}(L+U)x^{(k)}+D^{-1}b\)，迭代矩阵 \(B=D^{-1}(L+U)\)。</li>
+<li>Gauss–Seidel：\(x^{(k+1)}=(D-L)^{-1}Ux^{(k)}+(D-L)^{-1}b\)，迭代矩阵 \(G=(D-L)^{-1}U\)。</li>
+<li>一般迭代格式：\(x^{(k+1)}=Mx^{(k)}+g\)。</li>
+<li>收敛的充要条件：\(\rho(M)&lt;1\)；充分条件：\(\|M\|&lt;1\)（任一种范数）。</li>
+<li>特殊判别：① A严格对角占优 ⟹ Jacobi、GS都收敛；② A对称正定 ⟹ GS收敛，若 \(0&lt;\omega&lt;2\) 则SOR收敛。</li>
+<li>误差估计：\(k&gt;\dfrac{\ln\varepsilon+\ln\frac{1-\|M\|}{\|x^{(1)}-x^{(0)}\|}}{\ln\|M\|}\)。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 3.1　写出迭代格式（分量形式 / 矩阵形式）</div><div class="qbody">
+<ol class="routine">
+<li>分量形式：对每个未知数单独列公式；Jacobi全部用上一步 \(x^{(k)}\)，GS一有更新值就立刻代入（下标小的用新值）。</li>
+<li>矩阵形式：先写出 \(A=D-L-U\)，再套公式 \(x^{(k+1)}=D^{-1}(L+U)x^{(k)}+D^{-1}b\)（Jacobi）或 \(x^{(k+1)}=(D-L)^{-1}Ux^{(k)}+(D-L)^{-1}b\)（GS）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答3(1)</span><div>给定线性方程组系数矩阵和右端项，写出Gauss–Seidel迭代法的分量形式计算格式。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 3.2　判断/分析迭代法收敛性</div><div class="qbody">
+<ol class="routine">
+<li>第一步：看矩阵是否有特殊结构——严格对角占优或对称正定，若满足可直接套用判别定理，不需要算特征值。</li>
+<li>第二步（一般情形）：显式写出迭代矩阵 \(B\)（Jacobi）或 \(G\)（GS），求其特征值，计算谱半径 \(\rho\)，与1比较。</li>
+<li>若题目是 \(A^TAx=b\) 型（如判断SOR是否收敛），先说明 \(A^TA\) 必为对称正定（只要A非奇异），再套用"对称正定 ⟹ GS/SOR收敛"的定理。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·简答3</span><div>已知 \(A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\)，分析Jacobi迭代法解 \(Ax=b\) 的收敛性——求迭代矩阵特征值、算谱半径。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答3(2)</span><div>分析给定方程组用Jacobi迭代法的收敛性。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答4</span><div>\(A\) 非奇异，判定用SOR方法求解 \(A^TAx=b\) 时是否收敛——利用 \(A^TA\) 对称正定的性质直接得出收敛结论。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·计算题2</span><div>\(A\) 非奇异，判定用Gauss–Seidel方法求解 \(A^TAx=b\) 时是否收敛——同一套路。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 3.3　含参数迭代格式的收敛范围（类SOR型）</div><div class="qbody">
+<ol class="routine">
+<li>把迭代格式整理成 \(x^{(k+1)}=M(\omega)x^{(k)}+g(\omega)\) 的矩阵形式。</li>
+<li>求 \(M(\omega)\) 的特征值（通常是关于 \(\omega\) 的一元或二元表达式）。</li>
+<li>令所有特征值都满足 \(|\lambda(\omega)|&lt;1\)，解不等式组，得到使"对任意初值都收敛"的 \(\omega\) 取值范围。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题六</span><div>给定方程组 \(\begin{pmatrix}3&amp;1\\1&amp;3\end{pmatrix}\binom{x}{y}=\binom{5}{-6}\)，迭代格式含参数 \(\omega\)，求使迭代对任意初始向量都收敛的 \(\omega\) 范围。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 3.4　收敛性定理证明 / 一般（含隐式）迭代格式的收敛性证明</div><div class="qbody">
+<ol class="routine">
+<li>核心思路：设真解为 \(x^*=Mx^*+g\)，与迭代式相减得误差方程 \(e^{(k+1)}=Me^{(k)}\)，从而 \(e^{(k)}=M^ke^{(0)}\)。</li>
+<li>证明 \(\rho(M)&lt;1 \iff \lim_{k\to\infty}M^k=0 \iff\) 对任意初值收敛：用Jordan标准形或范数等价关系展开证明。</li>
+<li>若格式不是标准Jacobi/GS/SOR（如含 \((x^{(k+1)}+x^{(k)})/2\) 的隐式格式），先把格式整理成显式的 \(x^{(k+1)}=Mx^{(k)}+g\) 形式，再用对称正定矩阵的特征值/能量方法证明误差范数单调递减到0。</li>
+<li>配合"多选题"理解谱半径与收敛的充要关系：\(\rho(M)\ge1\) 时一定存在某个初值使迭代不收敛（但不是所有初值都不收敛）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题七</span><div>设迭代格式 \(x^{(k+1)}=Mx^{(k)}+g\)，\(\rho(M)\) 为谱半径：① 证明当且仅当 \(\rho(M)&lt;1\) 时对任意初值收敛；② 多选题辨析相关命题。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·解答题五</span><div>\(A\) 对称正定，迭代格式 \(x^{(k+1)}=x^{(k)}-\omega\big[A(\tfrac{x^{(k+1)}+x^{(k)}}{2})-b\big]\)，\(\omega&gt;0\)，证明对任意初始向量都收敛到 \(Ax=b\) 的解——需要先解出显式迭代矩阵，再结合对称正定性做能量估计。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section><section class="chapter" id="ch4">
+<div class="chapter-head">
+<span class="no">第四章</span>
+<h2>非线性方程求根（不动点迭代 · Newton法 · 收敛阶）</h2>
+<span class="tag">每年1道大题，重根Newton法是高频考点</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>简单迭代：\(x_{k+1}=\varphi(x_k)\)。误差估计：\(|x_k-\alpha|\le\dfrac{L^k}{1-L}|x_1-x_0|\)。</li>
+<li>Newton迭代：\(x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}\)，对单根二阶收敛。</li>
+<li>收敛定理：若 \(a\le\varphi(x)\le b\) 且 \(|\varphi'(x)|\le L&lt;1\)，则不动点唯一且迭代必收敛。</li>
+<li>收敛阶定义：\(\lim_{k\to\infty}\dfrac{|e_{k+1}|}{|e_k|^p}=C\ne0\) 称 \(p\) 阶收敛。</li>
+<li>收敛阶定理：若 \(\varphi'(\alpha)=\cdots=\varphi^{(p-1)}(\alpha)=0,\ \varphi^{(p)}(\alpha)\ne0\)，则迭代为 \(p\) 阶收敛。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 4.1　不动点迭代的收敛性判断与收敛阶</div><div class="qbody">
+<ol class="routine">
+<li>映内性：验证 \(a\le\varphi(x)\le b\) 对 \(x\in[a,b]\) 成立。</li>
+<li>压缩性：求 \(\varphi'(x)\)，验证 \(|\varphi'(x)|\le L&lt;1\)。两条都满足⟹存在唯一不动点，迭代收敛。</li>
+<li>收敛阶：在不动点 \(\alpha\) 处逐阶求导验证 \(\varphi'(\alpha),\varphi''(\alpha),\ldots\) 是否为0，第一个不为0的导数阶数即收敛阶 \(p\)（\(\varphi'(\alpha)\ne0\) 为一阶/线性收敛）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答题二</span><div>迭代格式 \(x_{k+1}=\dfrac{\sin x_k+\cos x_k}{4}\)，判断是否可能收敛，若收敛求收敛阶——先验证映内+压缩性，再对 \(\varphi'(\alpha)\) 判断阶数。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·解答题二</span><div>\(\varphi(x)=\dfrac{x^2+4}{5}\)：① 求不动点；② 证明从任意 \(x_0\in[0,2]\) 迭代收敛到 \([0,2]\) 内不动点；③ 取 \(x_0=0\)，求达到精度 \(10^{-5}\) 所需迭代次数（用误差估计式反解 \(k\)）。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 4.2　Newton迭代法（含重根/带参数m的改进格式）</div><div class="qbody">
+<ol class="routine">
+<li>若已知 \(\alpha\) 是单根 ⟹ 标准Newton格式 \(x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}\) 即为二阶收敛。</li>
+<li>若 \(\alpha\) 是 \(m\) 重根 ⟹ 标准Newton会退化为一阶收敛，必须用带参数格式 \(x_{k+1}=x_k-m\dfrac{f(x_k)}{f'(x_k)}\)（\(m\) 取根的重数）恢复二阶收敛。</li>
+<li>证明收敛阶（常数重数 \(m\) 的情形）：\(\varphi(x)=x-m\dfrac{f(x)}{f'(x)}\)，当 \(m\) 恰为 \(\alpha\) 的真实重数时可证 \(\varphi'(\alpha)=0\)，故该格式对正确的 \(m\) 是二阶收敛；若代入的 \(m\) 不是真实重数，则一般退化为一阶收敛。</li><li>【易混淆的另一公式，注意区分】若题目给出的是单根 \(\alpha\) 上的加权格式 \(x_{k+1}=x_k-m(x_k)f(x_k)\)（不除以 \(f'(x_k)\)），令 \(\varphi(x)=x-m(x)f(x)\)，由 \(f(\alpha)=0\) 得 \(\varphi'(\alpha)=1-m(\alpha)f'(\alpha)\)：当 \(m(\alpha)=f'(\alpha)^{-1}\) 时 \(\varphi'(\alpha)=0\)，至少二阶收敛；当 \(m(\alpha)\ne f'(\alpha)^{-1}\) 时只有一阶收敛。</li>
+<li>遇到 \(f(x)=(x^n-a)^2\) 这类"平方形式"：先判断 \(x=\sqrt[n]{a}\) 是 \(f\) 的几重根（一般是2重），再分别写出标准Newton格式和带参数 \(m\) 的改进格式。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题五</span><div>\(f(x)\) 在零点附近充分光滑，写出求 \(m\) 重根 \(\alpha\) 的含参牛顿迭代格式，给出二阶收敛的条件并证明。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·简答4</span><div>\(\alpha\) 是单根，说明迭代格式 \(x_{k+1}=x_k-m(x_k)f(x_k)\) 当 \(m(\alpha)\ne f'(\alpha)^{-1}\) 时一阶收敛，当 \(m(\alpha)=f'(\alpha)^{-1}\) 时至少二阶收敛。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题三</span><div>\(f(x)=(x^5-a)^2\ (a\ne0)\)，写出求 \(\sqrt[5]{a}\) 的标准牛顿迭代格式和带参数 \(m\) 的牛顿迭代格式。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section><section class="chapter" id="ch5">
+<div class="chapter-head">
+<span class="no">第六章</span>
+<h2>函数插值与逼近（Lagrange · 差商 · Hermite · 最小二乘 · 正交多项式）</h2>
+<span class="tag">简答+计算题高频章节，题型最丰富</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>Lagrange基函数：\(L_k(x)=\prod_{j\ne k}\dfrac{x-x_j}{x_k-x_j}\)；插值多项式 \(L_n(x)=\sum y_kL_k(x)\)；余项 \(R_n(x)=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}W_{n+1}(x)\)。</li>
+<li>差商：\(f[x_i,x_j]=\dfrac{f(x_j)-f(x_i)}{x_j-x_i}\)，递推定义高阶差商；若 \(f\) 是 \(n\) 次多项式，则 \(k\le n\) 阶差商是 \((n-k)\) 次多项式，\(k&gt;n\) 阶差商恒为0。</li>
+<li>Hermite插值：\(H_2(x)\)满足值+一阶导条件，余项 \(R_2(x)=\dfrac{f^{(3)}(\xi)}{3!}(x-x_0)^2(x-x_1)\)；\(H_3(x)\) 满足两端值+两端导数，余项含4次因子。</li>
+<li>最小二乘：引入基函数向量，带权内积 \((\varphi_k,\varphi_i)=\sum\rho(x_j)\varphi_k(x_j)\varphi_i(x_j)\)，解正则方程组求系数。</li>
+<li>正交多项式：由 \(1,x,x^2,\ldots\) 经Schmidt正交化得到。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 6.1　Lagrange插值基函数恒等式求值（不用显式插值）</div><div class="qbody">
+<ol class="routine">
+<li>核心定理：若 \(g(t)\) 是关于 \(t\) 的次数 \(\le n\) 的多项式，用 \(n\) 次Lagrange插值（节点 \(x_0,\ldots,x_n\)）对 \(g\) 插值是精确的，即 \(\sum_{j=0}^n g(x_j)\,l_j(x)=g(x)\)。</li>
+<li>把待求和式凑成"某个关于节点变量的 \(\le n\) 次多项式在各节点处取值"的形式：例如 \(\sum_j(x_j-x)^k l_j(x)\)，令 \(g(t)=(t-x)^k\)（\(x\) 看作参数），若 \(k\le n\) 则结果直接等于 \(g(x)=(x-x)^k=0\)。</li>
+<li>不必写出具体插值多项式，直接用恒等式秒杀。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·简答3</span><div>\(l_0,\ldots,l_6\) 是以 \(x_0,\ldots,x_6\) 为节点的6次Lagrange插值基函数，求 \(\sum_{j=0}^6(x_j-x)^4l_j(x)\) 的值——取 \(g(t)=(t-x)^4\)（4次 \(\le 6\)），结果 \(=g(x)=0\)。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答6</span><div>5次Lagrange插值基函数，求 \(\sum_{i=0}^5(x_i-x)l_i(x)\) 的值——取 \(g(t)=t-x\)（1次 \(\le5\)），结果 \(=0\)。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.2　差商的计算与"高阶差商为0"性质判断</div><div class="qbody">
+<ol class="routine">
+<li>若函数是已知次数的多项式：先判断所求差商的阶数与多项式次数的大小关系。</li>
+<li>阶数 \(k\le\) 多项式次数 \(n\)：按递推定义逐步计算（由低阶差商算高阶差商），也可用"\(n\)次多项式的最高阶差商（\(k=n\)）等于首项系数"的性质核验。</li>
+<li>阶数 \(k&gt;n\)：直接得出差商恒等于0，不需要计算，这是最容易丢分也最容易"秒杀"的判断点。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答2</span><div>\(f(x)=2x^5+3x^3+x^2-1\)（5次多项式），求 \(f[1,2]\)（2点，1阶差商，正常计算），\(f[1,2,3,4,5,6]\)（6点，5阶差商，等于首项系数2），\(f[1,2,3,4,5,6,7]\)（7点，6阶差商 \(&gt;5\) 次，恒为0）。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.3　用差商求插值多项式的最高次系数</div><div class="qbody">
+<ol class="routine">
+<li>\(n+1\) 个节点确定的 \(n\) 次插值多项式，其最高次项（\(x^n\)）系数 \(=\) 这组数据的 \(n\) 阶差商 \(f[x_0,x_1,\ldots,x_n]\)。</li>
+<li>按递推定义算到最高阶差商即为答案，不需要写出完整多项式。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答5</span><div>已知5个节点的函数值表确定唯一多项式 \(f(x)\)，求 \(f(x)\) 不为0的最高次项系数——即求这组数据的4阶差商。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.4　差商的导数性质证明</div><div class="qbody">
+<ol class="routine">
+<li>由定义 \(f[a,x]=\dfrac{f(x)-f(a)}{x-a}\) 出发，对 \(x\) 求导（商的求导法则）。</li>
+<li>结合差商的递推定义 \(f[a,x,x]=\lim_{t\to x}f[a,x,t]\)，把求导结果凑成差商形式，证得 \(\dfrac{d}{dx}f[a,x]=f[a,x,x]\)。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·简答6</span><div>设 \(f(x)\in C^2(\mathbb{R})\)，证明 \(\dfrac{d}{dx}f[a,x]=f[a,x,x]\)。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.5　Lagrange/Newton插值多项式构造 + 一致收敛性证明</div><div class="qbody">
+<ol class="routine">
+<li>按定义构造插值多项式（给出基函数或用Newton均差形式均可）。</li>
+<li>余项估计：\(|f(x)-L_n(x)|=\left|\dfrac{f^{(n+1)}(\xi)}{(n+1)!}W_{n+1}(x)\right|\)。</li>
+<li>一致收敛证明：若 \(f\) 的各阶导数被统一常数 \(M\) 控制（如 \(f=\cos x\) 的任意阶导数绝对值 \(\le1\)），结合 \(|W_{n+1}(x)|\) 的区间上界估计（等距节点时常用阶乘增长），证明误差上界 \(\to0\)（\(n\to\infty\)）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题四</span><div>\(f(x)=\cos x\)，\([0,1]\) 等分n份，求n次Lagrange插值多项式 \(L_n(x)\)，并证明 \(\lim_{n\to\infty}\max_{0\le x\le1}|f(x)-L_n(x)|=0\)。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.6　Hermite插值多项式构造（含导数条件）</div><div class="qbody">
+<ol class="routine">
+<li>统计条件个数（函数值+导数值条件总数）确定插值多项式的次数 = 条件数-1。</li>
+<li>方法A（基函数法）：构造满足"在本节点取1其导数取0、其余节点全取0"的基函数组，按通式组合。方法B（直接设待定系数）：设出相应次数的多项式，代入条件解线性方程组。</li>
+<li>写出对应的插值余项（按重数设因子次数，如 \(H_3(x)\) 余项含 \((x-x_0)^2(x-x_1)^2\) 型因子，具体乘积结构依题目给定的节点和重数而定）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题四</span><div>求三次插值多项式 \(H_3(x)\)，满足 \(H_3(1)=1,\ H_3(2)=0,\ H_3(3)=-1,\ H_3'(2)=2\)，并写出插值余项。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答4</span><div>求满足 \(f(0)=-1,\ f(1)=2,\ f(2)=0,\ f'(1)=0\) 的三次Hermite插值多项式 \(H_3(x)\)，并写出插值余项。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.7　最小二乘拟合（含权函数 / 非线性模型线性化）</div><div class="qbody">
+<ol class="routine">
+<li>确定拟合函数的形式：若题目给出的是非线性模型（如 \(y=\dfrac1{a+bx^2}\)），先做变量替换把它线性化（令 \(u=1/y\)，则 \(u=a+bx^2\) 变成关于基函数 \(1,x^2\) 的线性拟合）。</li>
+<li>确定基函数 \(\varphi_0,\varphi_1(,\varphi_2)\)，写出带权内积 \((\varphi_i,\varphi_j)=\sum\rho(x_k)\varphi_i(x_k)\varphi_j(x_k)\)。</li>
+<li>列出正则方程组（法方程），代入各节点数值和权重求出系数矩阵与右端向量。</li>
+<li>解方程组得系数，写出拟合曲线表达式；若题目要求，再计算均方误差。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题七</span><div>已知实验数据 \(x_i,y_i\) 及权函数 \(\rho_i\)，用最小二乘法求线性拟合曲线。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题二</span><div>已知 \(x,y,\rho\) 关系表，试用最小二乘法求形如 \(y=\dfrac1{a+bx^2}\) 的拟合曲线——先变量替换线性化再走标准流程。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 6.8　正交多项式构造（Schmidt正交化）</div><div class="qbody">
+<ol class="routine">
+<li>取基 \(1,x,x^2,\ldots\)，按Schmidt公式逐个构造：\(g_0=f_0\)，\(g_k=f_k-\sum_{i<k}\dfrac{(f_k,g_i)}{(g_i,g_i)}g_i\)。< li="">
+</k}\dfrac{(f_k,g_i)}{(g_i,g_i)}g_i\)。<></li><li>内积按题目给定的区间和权函数 \(\rho(x)\) 计算定积分。</li>
+<li>逐阶往上构造到题目要求的次数为止。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·简答6</span><div>求区间 \([0,1]\) 上权函数为 \(\rho(x)=x\) 的正交多项式 \(p_0(x),p_1(x),p_2(x)\)。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·简答5</span><div>求区间 \([-1,1]\)，权函数 \(\rho(x)=1-x^2\) 的二次正交多项式 \(p_2(x)\)。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section><section class="chapter" id="ch6">
+<div class="chapter-head">
+<span class="no">第七章</span>
+<h2>数值积分与数值微分（代数精度 · 复化求积 · Gauss型求积）</h2>
+<span class="tag">每年1-2道大题</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>求积公式一般形式：\(\int_a^bf(x)dx\approx\sum_{k=0}^nA_kf(x_k)\)。</li>
+<li>代数精度：对 \(f=x^j\ (j\le m)\) 精确、对 \(x^{m+1}\) 不精确，称公式具有 \(m\) 次代数精度。</li>
+<li>复化梯形：\(T_n=\dfrac h2[f(a)+2\sum f(x_k)+f(b)]\)，误差 \(O(h^2)\)。</li>
+<li>复化Simpson：\(S_n=\dfrac h6[f(a)+4\sum f(x_{k-1/2})+2\sum f(x_k)+f(b)]\)，误差 \(O(h^4)\)。</li>
+<li>Gauss型求积：节点为相应权函数正交多项式的零点，可达 \(2n-1\) 次代数精度。常见：Gauss–Legendre（\([-1,1]\),\(\rho=1\)）、Gauss–Laguerre（\([0,\infty)\),\(\rho=e^{-x}\)）、Gauss–Hermite（\((-\infty,\infty)\),\(\rho=e^{-x^2}\)）。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 7.1　复化求积公式数值计算</div><div class="qbody">
+<ol class="routine">
+<li>确定步长 \(h=(b-a)/n\)，列出各节点 \(x_k\) 对应函数值。</li>
+<li>代入复化梯形/复化Simpson公式求近似值；若题目要求"至少两种方法"，两个都算一遍并比较精度差异。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题二</span><div>已知 \(y=f(x)\) 的函数值表（9个节点），选用至少两种复化求积公式求 \(\int_0^8f(x)dx\) 的近似值。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·简答5</span><div>用Simpson公式 \(S\) 和 \(n=2\) 复化梯形公式 \(T_2\) 分别计算 \(\int_0^1\dfrac1{1+x}dx\) 的近似值。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 7.2　代数精度判定 / 待定系数法构造求积公式</div><div class="qbody">
+<ol class="routine">
+<li>定义法：令公式对 \(f=1,x,x^2,\ldots\) 依次代入，找到最高精确次数 \(m\)。</li>
+<li>构造法（已知代数精度，求待定参数）：令公式对 \(f=1,x,x^2,\ldots,x^m\) 精确成立，列出 \(m+1\) 个方程求解待定系数/节点。</li>
+<li>区间对称时的化简技巧：对称区间上，奇次幂 \(f=x^{2j+1}\) 的积分天然为0，可用来减少未知量或简化验证。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题五</span><div>\(f\in C^4[-1,1]\)，求积公式 \(\int_{-1}^1f(x)dx\approx C[f(x_1)+f(x_2)+f(x_3)]\) 代数精度为3，确定 \(C,x_1,x_2,x_3\)——利用对称性简化方程组。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答题六</span><div>判定 \(\int_{-1}^1f(x)dx\approx\dfrac19[5f(-\sqrt{3/5})+8f(0)+5f(\sqrt{3/5})]\) 的代数精度，并用此公式求 \(\int_{-2}^2\dfrac1{1+x^2}dx\) 的近似值（注意先换元把区间变到\\([-1,1]\\)）。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 7.3　插值型求积公式判别</div><div class="qbody">
+<ol class="routine">
+<li>求积公式是插值型 \(\iff\) 系数 \(A_i\) 恰好等于以给定节点为插值节点的Lagrange基函数在区间上的积分：\(A_i=\int_a^bL_i(x)dx\)。</li>
+<li>直接算出 \(\int L_i(x)dx\) 并与题目给定系数比较即可判定。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·简答6</span><div>求积公式 \(\int_0^3f(x)dx\approx\dfrac32[f(1)+f(2)]\) 是否为插值型求积公式，说明理由。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 7.4　Gauss型求积公式构造</div><div class="qbody">
+<ol class="routine">
+<li>用Schmidt正交化（结合题型6.8）求给定区间和权函数对应的正交多项式序列。</li>
+<li>取该次数正交多项式的零点作为Gauss点。</li>
+<li>求积系数 \(A_i=\int_a^b\rho(x)L_i(x)dx\)（\(L_i\) 为以Gauss点为节点的Lagrange基函数）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题三</span><div>确定 \(A_0,A_1,x_0,x_1\)，使 \(\int_0^1\dfrac1{\sqrt x}f(x)dx\approx A_0f(x_0)+A_1f(x_1)\) 为高斯型求积公式。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 7.5　稳定递推公式的建立（积分序列）</div><div class="qbody">
+<ol class="routine">
+<li>先用分部积分/恒等变形建立 \(I_n\) 与 \(I_{n-1}\)（或\(I_{n+1}\)）之间的递推关系。</li>
+<li>分析误差传播方向：正向递推（从小 \(n\) 到大 \(n\)）若误差被不断放大则不稳定；此时改用反向递推（从较大 \(n\) 的估计值往回推），并说明误差逐步衰减的理由。</li>
+<li>给出具体的递推公式及"为何稳定"的简要说明（误差放大系数&lt;1）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·简答1</span><div>建立一种稳定的递推算法计算 \(I_n=\int_0^1\dfrac{x^n+1}{4x+1}dx\) 的值，并说明算法稳定的理由。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 7.6　利用对称性/奇偶性巧算积分（信息缺失型）</div><div class="qbody">
+<ol class="routine">
+<li>把被积函数拆分成"确定部分"和"含未知系数部分"。</li>
+<li>若积分区间对称、未知部分是奇函数（或可凑成奇函数），则其积分天然为0，无需知道具体系数值。</li>
+<li>只计算确定（偶函数或已知）部分的积分，得到最终答案。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·简答4</span><div>某旧书一页印有积分 \(I=\int_{-2}^2(3x^2-4)(ax+b)dx\)，符号a,b处的数字已无法辨认，试计算积分 \(I\) 的值并说明理由——展开后含 \(a\) 的项是奇函数在对称区间积分为0，只需计算含 \(b\) 的偶函数部分。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section><section class="chapter" id="ch7">
+<div class="chapter-head">
+<span class="no">第八章</span>
+<h2>常微分方程初值问题的数值解法</h2>
+<span class="tag">每年最后一道大题，考察阶数分析与稳定性</span>
+</div>
+<div class="points-box"><div class="ptitle">核心知识点（据手写笔记整理）</div><ul>
+<li>一阶初值问题：\(\dfrac{dy}{dx}=f(x,y),\ a\le x\le b,\ y(a)=\alpha\)。</li>
+<li>Lipschitz条件：\(|f(x,y)-f(x,\bar y)|\le L|y-\bar y|\) ⟹ 解存在唯一。</li>
+<li>Euler公式：\(y_{n+1}=y_n+hf(x_n,y_n)\)；梯形公式；改进Euler（预测-校正）：\(\bar y_{n+1}=y_n+hf(x_n,y_n)\)，\(y_{n+1}=y_n+\tfrac h2[f(x_n,y_n)+f(x_{n+1},\bar y_{n+1})]\)。</li>
+<li>局部截断误差阶：若单步公式的局部截断误差为 \(O(h^{p+1})\)，称其为 \(p\) 阶方法。</li>
+<li>一元/二元Taylor公式是分析阶数的主要工具；\(y'(x_n)=f_n\)，\(y''(x_n)=\dfrac{\partial f_n}{\partial x}+\dfrac{\partial f_n}{\partial y}f_n\)，依此类推。</li>
+</ul></div>
+<div class="qtype"><div class="qhead">题型 8.1　验证初值问题解的存在唯一性</div><div class="qbody">
+<ol class="routine">
+<li>验证 \(f(x,y)\) 在带状区域内连续。</li>
+<li>验证 \(f\) 关于 \(y\) 满足Lipschitz条件：\(|f(x,y)-f(x,\bar y)|\le L|y-\bar y|\)。</li>
+<li>两条满足则由Picard存在唯一性定理，初值问题在该区域内存在唯一解。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题八(1)</span><div>试写出一阶常微分方程初值问题有解的充分条件。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答题七(1)</span><div>给定微分方程及条件（已说明f连续且满足Lipschitz条件），分析此常微分方程初值问题是否存在唯一解。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 8.2　确定/验证差分格式的阶数（局部截断误差分析）</div><div class="qbody">
+<ol class="routine">
+<li>把真解 \(y(x_{n+1})\) 在 \(x_n\) 处作Taylor展开到所需阶数（含 \(h^{p+1}\) 项）。</li>
+<li>把差分格式右端（含 \(K_1,K_2,\ldots\)）也用Taylor公式展开：先展开 \(K_1=f(x_n,y_n)\)，再对 \(K_2=f(x_n+\alpha h,y_n+\beta hK_1)\) 用二元Taylor公式展开到相应阶。</li>
+<li>比较两边展开式的 \(h^0,h^1,h^2,\ldots\) 系数：要求阶数匹配到 \(h^p\) 项，从 \(h^{p+1}\) 项起出现误差，即得到"是\(p\)阶方法"的结论或确定待定参数（如\(\alpha,\beta\)）。</li>
+<li>若题目直接给出"是2阶方法"的结论要求证明，则按上述展开，逐项核验到 \(h^2\) 系数完全匹配、\(h^3\) 处出现误差即可。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2023-2024·解答题八(2)</span><div>证明给定的差分公式（含 \(K_1,K_2\)，系数为 \(1/4\)，\(2/3\)）是2阶方法。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题六</span><div>给定差分公式 \(y_{n+1}=y_n+\tfrac h5(2K_1+3K_2)\)，\(K_2=f(x_n+\alpha h,y_n+\beta hK_1)\)，为二阶方法，试确定参数 \(\alpha,\beta\) 的值并判定此方法的收敛性。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答题七(2)</span><div>给定差分公式 \(y_{n+1}=y_n+\tfrac h3(K_1+2K_2)\)，\(K_2=f(x_n+\tfrac34h,y_n+\tfrac34hK_1)\)，分析此差分公式是几阶方法，并分析其收敛性。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 8.3　收敛性判断</div><div class="qbody">
+<ol class="routine">
+<li>收敛性一般依赖两个条件：① 一致性（局部截断误差阶 \(\ge1\)，即\(h\to0\)时格式逼近微分方程本身）；② 右端函数 \(f\) 满足Lipschitz条件（控制误差传播不被无限放大）。</li>
+<li>两条件满足则（对单步法）整体收敛，且整体误差阶与局部截断误差阶相同（低一阶的直观关系：\(p\)阶局部截断误差 ⟹ \(p\)阶整体收敛，部分教材口径不同需按笔记/讲义口径回答）。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2024-2025·解答题六</span><div>在确定差分公式为2阶方法后，继续判定该方法的收敛性。</div></div>
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答题七(2)</span><div>在分析差分公式的阶数后，继续分析其收敛性。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 8.4　绝对稳定区域分析（试验方程法）</div><div class="qbody">
+<ol class="routine">
+<li>把差分格式应用到试验方程 \(y'=\lambda y,\ \mathrm{Re}(\lambda)&lt;0\)。</li>
+<li>代入格式化简，得到形如 \(y_{n+1}=R(z)y_n\)（\(z=h\lambda\)）的递推关系，\(R(z)\) 为增长因子（有理式或多项式）。</li>
+<li>绝对稳定区域定义为使 \(|R(z)|&lt;1\) 成立的 \(z\) 取值集合；解此不等式（通常得到复平面上一个圆/区域，或在实轴上退化为一个区间）即为所求。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2025-2026·解答题七(3)</span><div>把给定差分公式应用到典型的试验方程 \(y'=\lambda y,\ \mathrm{Re}(\lambda)&lt;0\)，给出差分公式的绝对稳定区域。</div></div>
+</div>
+</div></div>
+<div class="qtype"><div class="qhead">题型 8.5　改进Euler法（预测-校正）格式书写与阶数证明</div><div class="qbody">
+<ol class="routine">
+<li>写出两步格式：预测用Euler公式 \(\bar y_{n+1}=y_n+hf(x_n,y_n)\)，校正用梯形公式 \(y_{n+1}=y_n+\tfrac h2[f(x_n,y_n)+f(x_{n+1},\bar y_{n+1})]\)。</li>
+<li>用 \(K_1,K_2\) 改写成Runge–Kutta型两级格式，再按题型8.2的Taylor展开套路证明是2阶方法。</li>
+</ol>
+<div class="examples">
+<div class="ex-item"><span class="ex-label">真题 · 2022-2023·解答题四</span><div>写出求解常微分方程初值问题的改进欧拉方法（只迭代一次的计算公式），并证明其为二阶方法。</div></div>
+</div>
+</div></div>
+<a class="back-top" href="#top">↑ 返回目录</a>
+</section>
+
+<footer class="pagefoot">
+  <p>本总结基于用户提供的手写笔记转录件与四份历年期末试卷整理归纳，用于考前复习参考。公式细节以笔记与教材为准。</p>
+</footer>
+
+</div>
+
+
+</body></html>
